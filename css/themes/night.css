@@ -1,0 +1,41 @@
+/* Тема «Ночная библиотека»: тёмно-синий, золото, мягкое свечение */
+:root{--bg:#0e1424;--ink:#eef0f7;--ink2:#9aa3bd;--card:#172036;--line:#26314d;--accent:#f2c14e;--gold:#f2c14e;--br:#0b1020;--red:#f2c14e;--shadow:0 10px 30px #0006}
+body{background:radial-gradient(1200px 600px at 80% -10%,#24305a 0,transparent 60%),var(--bg);color:var(--ink)}
+h2,.logo,.hero h1,.box h3,.cover b,.comments h4,.stats b,.wrow b,.dict .w,.libcard input{font-family:"Cormorant Garamond",Lora,Georgia,serif}
+.top{background:#0b1020;color:var(--ink2)}
+nav{background:#0e1424d9;box-shadow:0 1px 0 var(--line);color:var(--ink)}
+.logo{font-size:30px;color:var(--gold)}
+.logo:before{background:var(--gold);box-shadow:0 0 16px #f2c14e88;border-radius:50%}
+nav button{color:var(--ink2)}nav button:hover{background:#1c2742;color:var(--ink)}
+nav button.on{background:none;color:var(--gold);box-shadow:inset 0 -2px 0 var(--gold);border-radius:0}
+.lang{background:var(--card);border-color:var(--line)}.lang button{color:var(--ink2)}.lang button.on{background:var(--gold);color:#0e1424}
+.hero{background:linear-gradient(135deg,#172036,#1d2950);box-shadow:var(--shadow);border:1px solid var(--line)}
+.hero h1{color:#fff;font-size:52px;font-weight:700}.hero p{color:var(--ink2)}
+.shelf{background:repeating-linear-gradient(90deg,#2b3a6b 0 14px,#f2c14e 14px 18px,#1a2444 18px 40px,#6b5bb8 40px 48px,#24305a 48px 64px),#1a2444;box-shadow:inset 0 -60px 80px #0e1424}
+.shelf:after{background:repeating-linear-gradient(0deg,transparent 0 88px,#0e1424 88px 96px)}
+.aihint{background:#f2c14e1f;border:1px solid #f2c14e55;color:var(--gold)}
+.btn{background:var(--gold);color:#0e1424}.btn.g{background:var(--gold);color:#0e1424}
+h2{color:#fff}
+input,select{background:var(--card);color:var(--ink);border-color:var(--line)}
+.card{background:var(--card);border:1px solid var(--line)}
+.card:hover{box-shadow:0 0 0 1px #f2c14e66,0 16px 40px #0008}
+.card p{color:var(--ink)}.card p small{color:var(--ink2)}
+.cont{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+.box,.authbox,.acct,.faq details,.comlist,.tablewrap{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+.acts button{background:#0e1424;color:var(--ink);border-color:var(--line)}.acts button.on{background:var(--gold);color:#0e1424}
+.folder{background:#1d2950}.tabs button{background:#172036;color:var(--ink2)}.tabs button.on{background:#1d2950;color:var(--gold)}
+.paper{background:#111a2e;color:var(--ink);background-image:repeating-linear-gradient(transparent 0 31px,#1f2a45 31px 32px)}
+.libcard{border-color:var(--gold)}.libcard input{color:var(--ink)}
+.stamp{border-color:var(--gold);color:var(--gold)}
+.comform textarea,.authbox input{background:#0e1424;color:var(--ink);border-color:var(--line)}
+.adm th,.adm td{border-color:var(--line)}
+.com{border-color:var(--line)}
+.prog,.rbar{background:#ffffff1a}.prog span,.rbar span{background:var(--gold)}
+.reader{background:#121a2c;color:#e3e6ef}
+.rh,.rf,.rtime{background:#0e1424;color:var(--ink);box-shadow:0 1px 0 var(--line)}
+.rh button,.rf button{background:transparent;color:var(--ink);border-color:var(--line)}
+.dict{background:var(--card);color:var(--ink);border-top-color:var(--gold)}
+.dict .tr,.wrow .tr{color:var(--gold)}.dict .note{background:#0e1424}.dict .x,.dict select{color:var(--ink);border-color:var(--line)}
+.tipbar{background:#1d2950;color:var(--ink)}
+.err{background:#3a1f2a;color:#ffc2c2}.ok{background:#1f3a2a;color:#c2ffd6}
+.link{color:var(--gold)}
