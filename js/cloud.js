@@ -15,7 +15,9 @@ Cloud.start=async()=>{
 Cloud.setUser=async u=>{
  Cloud.user=u;Cloud.profile=null;
  if(!u)return;
- const{data:p}=await Cloud.db.from("profiles").select("*").eq("id",u.id).maybeSingle();
+ let p=null;
+ try{const r=await Cloud.db.rpc("ensure_profile");if(!r.error&&r.data&&r.data.id)p=r.data}catch(e){}
+ if(!p){const{data}=await Cloud.db.from("profiles").select("*").eq("id",u.id).maybeSingle();p=data}
  Cloud.profile=p||{id:u.id,email:u.email,name:"",role:"user",blocked:false};
  if(Cloud.profile.blocked){Cloud.blockedMsg=true;await Cloud.db.auth.signOut();Cloud.user=null;Cloud.profile=null;return}
  if(!S.name&&Cloud.profile.name)S.name=Cloud.profile.name;

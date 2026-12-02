@@ -61,6 +61,24 @@ drop policy if exists "profiles: update own or admin" on public.profiles;
 create policy "profiles: update own or admin" on public.profiles for update
   using (id = auth.uid() or public.is_admin());
 
+-- Сайт вызывает это при каждом входе: создаёт профиль, если его нет,
+-- и назначает админа, если админа ещё нет.
+create or replace function public.ensure_profile() returns public.profiles
+language plpgsql security definer set search_path = public as $$
+declare p public.profiles;
+begin
+  if auth.uid() is null then return null; end if;
+  insert into public.profiles (id, email, name)
+    select id, email, coalesce(raw_user_meta_data->>'name', '') from auth.users where id = auth.uid()
+    on conflict (id) do nothing;
+  if not exists (select 1 from public.profiles where role = 'admin') then
+    update public.profiles set role = 'admin' where id = auth.uid();
+  end if;
+  select * into p from public.profiles where id = auth.uid();
+  return p;
+end $$;
+grant execute on function public.ensure_profile() to authenticated;
+
 -- ===== Личный кабинет: книги, прогресс, слова =====
 create table if not exists public.user_state (
   user_id uuid primary key references public.profiles on delete cascade default auth.uid(),
