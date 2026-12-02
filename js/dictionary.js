@@ -53,11 +53,11 @@ async function aiJSON(prompt,signal,q){
  if(q&&MM[q.from]&&MM[q.to])return freeJSON(q,signal);
  throw{code:"no_ai"}}
 function closeDict(){ctl?.abort();const d=$("dict");if(d)d.hidden=true}
-function defTarget(){return S.tgt||(RD&&RD.b.l=="kz"?"ru":S.lang=="kz"?"kz":"ru")}
+function defTarget(){return S.tgt||(RD&&RD.b.l=="kz"?"ru":S.lang)}
 async function ask(word,ctx){if(!word||!RD)return;const b=RD.b;lastQ={word,ctx};
  ctl?.abort();ctl=new AbortController();const tg=defTarget();
  const d=$("dict");d.hidden=false;
- d.innerHTML=`<div class="grip"></div><div class="hd"><small>${t("to")}</small><select id="tgt" aria-label="target">${Object.entries(TARGETS).map(([k,v])=>`<option value="${k}" ${k==tg?"selected":""}>${v[0]}</option>`).join("")}</select><button class="x" onclick="closeDict()" aria-label="${t("close")}">✕</button></div>
+ d.innerHTML=`<div class="grip"></div><div class="hd"><small>${t("to")}</small><select id="tgt" aria-label="target">${Object.keys(TARGETS).map(k=>`<option value="${k}" ${k==tg?"selected":""}>${t("tg")[k]}</option>`).join("")}</select><button class="x" onclick="closeDict()" aria-label="${t("close")}">✕</button></div>
  <div class="w" id="dw"></div><div id="dbody"><div class="think"><span class="dot"></span>${t("think")}</div></div>`;
  $("dw").textContent=word;
  $("tgt").onchange=e=>{S.tgt=e.target.value;save();ask(lastQ.word,lastQ.ctx)};

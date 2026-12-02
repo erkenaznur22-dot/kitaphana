@@ -18,9 +18,16 @@ async function readB(id){
  S.at[id]=Date.now();
  rdDraw()}
 
+const WPM=180;
+const wordsIn=pg=>pg.reduce((n,x)=>n+(typeof x=="string"?(x.match(/\S+/g)||[]).length:0),0);
+const fmtMin=m=>m<60?`${m} ${t("min")}`:`${Math.floor(m/60)} ${t("hr")}${m%60?` ${m%60} ${t("min")}`:""}`;
+function timeBar(){const{P,p}=RD;
+ if(!RD.w)RD.w=P.map(wordsIn);
+ const here=Math.max(1,Math.round(RD.w[p]/WPM)),left=Math.round(RD.w.slice(p).reduce((a,b)=>a+b,0)/WPM),pc=Math.round((p+1)/P.length*100);
+ return`<div class="rtime"><div class="rbar" title="${pc}%"><span style="width:${pc}%"></span></div><small>⏱ ${tf("pageMin",here)}${p<P.length-1&&left>here?` · ${tf("leftMin",fmtMin(left))}`:""} · ${pc}%</small></div>`}
 function rdDraw(){const{b,P,p}=RD,d=$("rd");closeDict();hideFab();
  d.className="reader on"+(S.dk?" dk":"");
- d.innerHTML=`<div class="rh"><button onclick="rdClose()">← ${t("back")}</button><b>${esc(b.t)}</b><button onclick="rdFs(-1)" aria-label="A-">A−</button><button onclick="rdFs(1)" aria-label="A+">A+</button><button onclick="S.dk=!S.dk;save();rdDraw()" aria-label="theme">◐</button><button id="tapb" aria-pressed="${S.tap}" title="${t("tap")}" onclick="S.tap=!S.tap;save();this.setAttribute('aria-pressed',S.tap)">Аа→</button></div>
+ d.innerHTML=`<div class="rh"><button onclick="rdClose()">← ${t("back")}</button><b>${esc(b.t)}</b><button onclick="rdFs(-1)" aria-label="A-">A−</button><button onclick="rdFs(1)" aria-label="A+">A+</button><button onclick="S.dk=!S.dk;save();rdDraw()" aria-label="theme">◐</button><button id="tapb" aria-pressed="${S.tap}" title="${t("tap")}" onclick="S.tap=!S.tap;save();this.setAttribute('aria-pressed',S.tap)">Аа→</button></div>${timeBar()}
 <div class="rb${b.poem?" poem":""}" id="rb" lang="${b.l=="kz"?"kk":esc(b.l)}" style="font-size:${S.fs}px">${S.tipOff?"":`<div class="tipbar">Аа→ <span>${t("tip")}</span><button onclick="S.tipOff=true;save();this.parentNode.remove()" aria-label="${t("close")}">✕</button></div>`}${P[p].map(x=>typeof x=="object"?`<img src="${esc(x.i)}" alt="" loading="lazy">`:`<p>${esc(x)}</p>`).join("")}${p==P.length-1?`<div style="text-align:center;margin:30px 0"><button class="btn g" onclick="rdDone()">✔ ${t("done")}</button></div>`:""}${b.src?`<p class="note-pd">${esc(b.src)}</p>`:""}</div>
 <div class="rf"><button onclick="rdGo(-1)" ${p==0?"disabled":""}>←</button><input type="range" aria-label="page" min="1" max="${P.length}" value="${p+1}" onchange="RD.p=this.value-1;rdDraw()"><span>${p+1} / ${P.length}</span><button onclick="rdGo(1)" ${p==P.length-1?"disabled":""}>→</button></div>`;
  $("rb").addEventListener("scroll",hideFab,{passive:true});

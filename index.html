@@ -4,26 +4,28 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Кітапхана · Библиотека</title>
-<meta name="description" content="Бесплатная онлайн-библиотека на русском и казахском с ИИ-переводом слов">
+<meta name="description" content="Бесплатная онлайн-библиотека на русском, казахском и английском с ИИ-переводом слов">
 <meta name="theme-color" content="#3b2412">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="stylesheet" href="css/style.css?v=3">
+<link rel="stylesheet" href="css/style.css?v=4">
 </head>
 <body>
 <div class="top"><span id="tTop"></span><span>Free</span></div>
 <nav><div class="logo">Кітапхана</div>
-<button data-p="home"></button><button data-p="old"></button><button data-p="new"></button><button data-p="me"></button>
-<div class="lang"><button data-l="ru">RU</button><button data-l="kz">ҚАЗ</button></div></nav>
+<button data-p="home"></button><button data-p="books"></button><button data-p="faq"></button><button data-p="me"></button><button data-p="admin" id="navAdmin" hidden></button>
+<div class="lang"><button data-l="ru">RU</button><button data-l="kz">ҚАЗ</button><button data-l="en">EN</button></div></nav>
 <div id="app"><main><div class="empty">…</div></main></div>
 <div class="modal" id="m"><div class="box" id="mb"></div></div>
 <div class="reader" id="rd"></div>
 <button class="fab" id="fab" hidden></button>
 <div class="dict" id="dict" hidden aria-live="polite"></div>
-<script src="js/config.js?v=3"></script>
-<script src="js/i18n.js?v=3"></script>
-<script src="js/app.js?v=3"></script>
-<script src="js/reader.js?v=3"></script>
-<script src="js/dictionary.js?v=3"></script>
+<script src="js/config.js?v=4"></script>
+<script src="js/vendor/supabase.js?v=2.45.4"></script>
+<script src="js/i18n.js?v=4"></script>
+<script src="js/cloud.js?v=4"></script>
+<script src="js/app.js?v=4"></script>
+<script src="js/reader.js?v=4"></script>
+<script src="js/dictionary.js?v=4"></script>
 </body>
 </html>
