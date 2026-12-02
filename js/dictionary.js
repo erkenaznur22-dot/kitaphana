@@ -31,10 +31,26 @@ $("fab").onclick=()=>{if(pend)ask(pend.toString().replace(/\s+/g," ").trim(),ctx
 let samplePr=null,ctl=null,lastQ=null;
 const getSample=()=>samplePr||(samplePr=window.claude?.use?window.claude.use("sample").catch(()=>null):Promise.resolve(null));
 getSample();
-async function aiJSON(prompt,signal){
+/* Бесплатный перевод без ключа (MyMemory). Работает на любом хостинге.
+   Даёт перевод слова и предложения; подробное объяснение — только с ИИ-сервером. */
+const MM={ru:"ru",kz:"kk",en:"en"};
+async function mmTranslate(text,from,to,signal){
+ const u="https://api.mymemory.translated.net/get?q="+encodeURIComponent(text.slice(0,450))+"&langpair="+MM[from]+"|"+MM[to];
+ const r=await fetch(u,{signal});if(!r.ok)throw{code:r.status==429?"rate_limited":"fail"};
+ const j=await r.json();if(j.responseStatus==429||j.quotaFinished)throw{code:"rate_limited"};
+ const tx=j.responseData?.translatedText||"";if(!tx||/MYMEMORY WARNING/i.test(tx))throw{code:"rate_limited"};
+ return tx}
+async function freeJSON(q,signal){
+ let to=q.to;const same=q.from==to;
+ if(same)to=q.from=="ru"?"kz":"ru";
+ const isPhrase=/\s/.test(q.word.trim());
+ const [tr,ctx]=await Promise.all([mmTranslate(q.word,q.from,to,signal),isPhrase?Promise.resolve(""):mmTranslate(q.ctx.replace(/^…|…$/g,""),q.from,to,signal).catch(()=>"")]);
+ return{lemma:q.word,partOfSpeech:"",translation:tr,meaning:ctx,note:same?t("freeSame"):""}}
+async function aiJSON(prompt,signal,q){
  const sample=await getSample();
  if(sample)return sample.json(prompt,{modelTier:"quick",signal});
  if(AI_ENDPOINT){const r=await fetch(AI_ENDPOINT,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({prompt}),signal});if(!r.ok)throw{code:r.status==429?"rate_limited":"fail"};return r.json()}
+ if(q&&MM[q.from]&&MM[q.to])return freeJSON(q,signal);
  throw{code:"no_ai"}}
 function closeDict(){ctl?.abort();const d=$("dict");if(d)d.hidden=true}
 function defTarget(){return S.tgt||(RD&&RD.b.l=="kz"?"ru":S.lang=="kz"?"kz":"ru")}
@@ -55,7 +71,7 @@ async function ask(word,ctx){if(!word||!RD)return;const b=RD.b;lastQ={word,ctx};
 Верни только JSON:
 {"lemma":"начальная форма слова (для фразы — как в тексте)","partOfSpeech":"часть речи коротко, для фразы пустая строка","translation":"короткий перевод или синоним, 1-4 слова","meaning":"что это значит здесь, 1-2 предложения","note":"если слово устаревшее, поэтическое, диалектное или редкое — скажи и дай современный вариант; иначе пустая строка"}`;
  const body=$("dbody");
- try{const r=await aiJSON(prompt,ctl.signal);body.innerHTML="";
+ try{const r=await aiJSON(prompt,ctl.signal,{word,ctx,from:b.l,to:tg});body.innerHTML="";
   const add=(cls,txt,tagN="div")=>{if(!txt)return;const n=document.createElement(tagN);n.className=cls;n.textContent=txt;body.append(n)};
   if(r.lemma&&r.lemma.toLowerCase()!=word.toLowerCase())$("dw").textContent=word+" → "+r.lemma;
   add("pos",r.partOfSpeech);add("tr",r.translation);add("mean",r.meaning,"p");add("note",r.note);add("ctx",ctx);
