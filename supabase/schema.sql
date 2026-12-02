@@ -28,8 +28,10 @@ $$;
 create or replace function public.handle_new_user() returns trigger
 language plpgsql security definer set search_path = public as $$
 begin
-  insert into public.profiles (id, email, name)
-  values (new.id, new.email, coalesce(new.raw_user_meta_data->>'name', ''))
+  insert into public.profiles (id, email, name, role)
+  values (new.id, new.email, coalesce(new.raw_user_meta_data->>'name', ''),
+          -- самый первый читатель становится администратором автоматически
+          case when exists (select 1 from public.profiles where role = 'admin') then 'user' else 'admin' end)
   on conflict (id) do nothing;
   return new;
 end $$;
@@ -103,6 +105,25 @@ drop policy if exists "comments: delete own or admin" on public.comments;
 create policy "comments: delete own or admin" on public.comments for delete
   using (user_id = auth.uid() or public.is_admin());
 
--- ===== Сделать себя администратором =====
--- 1) Зарегистрируйтесь на сайте. 2) Замените почту ниже на свою и выполните эту строку:
--- update public.profiles set role = 'admin' where email = 'ВАША_ПОЧТА@gmail.com';
+-- ===== Читатели, которые зарегистрировались до запуска этого файла =====
+insert into public.profiles (id, email, name)
+  select id, email, coalesce(raw_user_meta_data->>'name', '') from auth.users
+  on conflict (id) do nothing;
+
+-- ===== Администратор =====
+-- Если администратора ещё нет, им становится самый первый зарегистрированный читатель,
+-- и его почта считается подтверждённой.
+do $$
+declare first_id uuid;
+begin
+  if not exists (select 1 from public.profiles where role = 'admin') then
+    select id into first_id from auth.users order by created_at limit 1;
+    if first_id is not null then
+      update public.profiles set role = 'admin' where id = first_id;
+      update auth.users set email_confirmed_at = coalesce(email_confirmed_at, now()) where id = first_id;
+    end if;
+  end if;
+end $$;
+
+-- Сделать администратором другого читателя:
+-- update public.profiles set role = 'admin' where email = 'почта@example.com';

@@ -78,8 +78,15 @@ ${Cloud.blockedMsg?`<p class="err">${t("blocked")}</p>`:""}${authMsg?`<p class="
    else{const{error}=await Cloud.signIn(f.get("email").trim(),f.get("pass"));if(error)throw error}
    authMsg="";authMode="login";
    const{data}=await Cloud.db.auth.getSession();await Cloud.setUser(data.session?.user||null);draw();
-  }catch(err){authMsg=t("authErr");draw()}}}
+  }catch(err){authMsg=authErrText(err);draw()}}}
 
+function authErrText(e){const c=(e&&(e.code||e.message)||"")+"";
+ if(/not.?confirmed/i.test(c))return t("errConfirm");
+ if(/invalid.?(login|credentials)/i.test(c))return t("errCreds");
+ if(/rate.?limit|too many/i.test(c))return t("errRate");
+ if(/already.?(registered|exists)/i.test(c))return t("errExists");
+ if(/password/i.test(c))return t("errPass");
+ return t("authErr")+(e&&e.message?" ("+e.message+")":"")}
 function me(a){
  if(Cloud.on&&!Cloud.user)return authForm(a);
  const ks=["read","save","fav","done","words"],my=S.my;
