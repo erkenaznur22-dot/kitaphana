@@ -38,3 +38,6 @@ input,select{border-radius:0;border:1px solid var(--ink);background:var(--card)}
 .rh button,.rf button{border-radius:0;border-color:var(--ink);background:none}
 .dict{border-radius:0;border-top:4px solid var(--accent)}.dict .tr,.wrow .tr{color:var(--accent)}
 .link{color:var(--accent)}
+.tipbar{border-radius:0;background:var(--card);border:1px solid var(--ink);color:var(--ink)}
+.authbox input,.comform textarea{border-radius:0;border:1px solid var(--ink);background:#fff}
+.rtime{font-family:Inter,system-ui,sans-serif}
