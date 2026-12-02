@@ -1,0 +1,9 @@
+{
+ "name": "Кітапхана · Библиотека",
+ "short_name": "Кітапхана",
+ "start_url": "./",
+ "display": "standalone",
+ "background_color": "#3b2412",
+ "theme_color": "#3b2412",
+ "icons": [{"src": "icon.svg", "sizes": "any", "type": "image/svg+xml"}]
+}
