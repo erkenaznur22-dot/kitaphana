@@ -182,3 +182,67 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--gold);outline-of
 .reader.dk .rh button,.reader.dk .rf button{background:transparent;color:#e8dcc4;border-color:#fff3}
 @media(max-width:700px){.hero{margin:12px 12px 0;border-radius:22px}.hero .t{padding:32px 22px}.hero h1{font-size:32px}.shelf{min-height:140px}.logo{font-size:24px}nav button{padding:6px 10px}}
 @media(max-width:700px){nav{position:static}.top span:last-child{display:none}}
+
+/* ===== Дизайн v4: минимализм (белый, чёрный, один акцент) ===== */
+:root{--bg:#fff;--ink:#111;--ink2:#6e6e73;--card:#fff;--line:#e5e5ea;--accent:#ff5a1f;--gold:#ff5a1f;--br:#111;--red:#ff5a1f;--shadow:none}
+body{background:#fff;color:var(--ink);font-family:Inter,system-ui,-apple-system,Segoe UI,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+h2,.logo,.hero h1,.box h3,.cover b,.comments h4,.rh b,.stats b,.wrow b,.dict .w,.libcard input{font-family:Inter,system-ui,sans-serif}
+.top{display:none}
+nav{background:#ffffffe6;box-shadow:0 1px 0 var(--line)}
+.logo{font-size:22px;font-weight:700;letter-spacing:-.6px}
+.logo:before{width:22px;height:22px;border-radius:6px;background:var(--accent);box-shadow:none;vertical-align:-4px}
+nav button{color:var(--ink2);font-weight:500}
+nav button:hover{background:#f2f2f7;color:var(--ink)}
+nav button.on{background:none;color:var(--ink);font-weight:700}
+.lang{border:1px solid var(--line);background:#fff}
+.lang button.on{background:var(--ink);color:#fff}
+.hero{display:block;background:#fff;box-shadow:none;border-radius:0;margin:0 max(16px,5vw)}
+.hero .t{padding:72px 0 40px;max-width:720px}
+.hero h1{font-size:56px;font-weight:800;letter-spacing:-2px;line-height:1.05;color:var(--ink)}
+.hero p{color:var(--ink2);font-size:19px}
+.shelf{display:none}
+.aihint{background:#fff1eb;border:0;color:var(--accent)}
+.btn{background:var(--ink);color:#fff;border-radius:999px}
+.btn.g{background:var(--accent);color:#fff}
+.btn:hover{box-shadow:none;opacity:.88;transform:none}
+h2{font-size:24px;font-weight:700;letter-spacing:-.5px}
+input,select{background:#f2f2f7;border:1px solid transparent}
+.card{background:none;box-shadow:none;padding:0;border-radius:0}
+.card:hover{transform:none;box-shadow:none}
+.card:hover .cover{transform:translateY(-3px);box-shadow:0 14px 30px #0002}
+.cover{border-radius:6px;box-shadow:0 4px 14px #0000001f;transition:transform .18s,box-shadow .18s}
+.card p{padding:0;font-size:14px}.card p b{font-weight:600}
+.tag{background:#ffffffd9;color:var(--ink);font-weight:600}
+.prog{background:#e5e5ea}.prog span,.rbar span{background:var(--accent)}
+.cont{background:#f5f5f7;box-shadow:none;border-radius:16px}
+.modal{background:#0006}
+.box{background:#fff;border-radius:20px}
+.box h3{font-weight:800;letter-spacing:-.6px}
+.acts button{background:#f2f2f7;border-color:transparent;color:var(--ink)}
+.acts button.on{background:var(--ink);color:#fff}
+.folder{background:none;box-shadow:none;margin-top:16px;padding:0}
+.tabs{position:static;gap:6px;margin-bottom:12px}
+.tabs button{background:#f2f2f7;color:var(--ink);border-radius:999px;font-weight:500}
+.tabs button.on{background:var(--ink);color:#fff}
+.paper{margin:0;background:#fff;background-image:none;border:1px solid var(--line);border-radius:16px}
+.libcard{border-bottom:1px solid var(--line)}
+.stamp{border:2px solid var(--accent);color:var(--accent)}
+.acct,.authbox,.faq details,.comlist,.tablewrap{background:#fff;box-shadow:none;border:1px solid var(--line)}
+.faq details[open] summary{color:var(--accent)}
+.comform textarea,.authbox input{background:#f2f2f7;border-color:transparent}
+.rh,.rf,.rtime{background:#fff;color:var(--ink)}
+.rh button,.rf button{background:#f2f2f7;border-color:transparent}
+.rh button[aria-pressed="true"]{background:var(--accent);color:#fff}
+.reader{background:#fff;color:#111}
+.dict{border-top-color:var(--accent)}
+.dict .tr{color:var(--accent)}
+.dict .note{background:#fff1eb}
+.dict .ctx{border-left-color:var(--accent)}
+.dot{background:var(--accent)}
+.fab{background:var(--ink);color:#fff}
+.rb ::selection{background:#ffd8c7;color:#111}
+.wrow .tr{color:var(--accent)}
+.pill{background:var(--accent);color:#fff}
+.err{background:#fff1eb;color:#b33a0e}
+:focus-visible{outline-color:var(--accent)}
+@media(max-width:700px){.hero .t{padding:40px 0 24px}.hero h1{font-size:38px;letter-spacing:-1.2px}}
