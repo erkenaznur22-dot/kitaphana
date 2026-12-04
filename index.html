@@ -4,32 +4,34 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Кітапхана · Библиотека</title>
-<meta name="description" content="Бесплатная онлайн-библиотека на русском, казахском и английском с ИИ-переводом слов">
-<meta name="theme-color" content="#f4efe6">
+<meta name="description" content="Бесплатная онлайн-библиотека на русском, казахском и английском с ИИ-переводчиком в читалке">
+<meta name="theme-color" content="#ffffff">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Lora:wght@600;700&family=Cormorant+Garamond:wght@600;700&family=Nunito:wght@600;700;800&family=Playfair+Display:wght@700;900&family=Source+Serif+4:wght@400;600&display=swap">
-<link rel="stylesheet" href="css/style.css?v=11">
-<link rel="stylesheet" id="theme" href="css/themes/editorial.css?v=11">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,700;1,7..72,400&display=swap">
+<link rel="stylesheet" href="css/style.css?v=20">
 </head>
 <body>
-<div class="top"><span id="tTop"></span><span>Free</span></div>
-<nav><div class="logo">Кітапхана</div>
-<button data-p="home"></button><button data-p="books"></button><button data-p="faq"></button><button data-p="me"></button><button data-p="admin" id="navAdmin" hidden></button>
-<div class="lang"><button data-l="ru">RU</button><button data-l="kz">ҚАЗ</button><button data-l="en">EN</button></div></nav>
-<div id="app"><main><div class="empty">…</div></main></div>
-<div class="modal" id="m"><div class="box" id="mb"></div></div>
+<header class="hdr"><div class="hin">
+ <a class="logo" href="#/" aria-label="Кітапхана"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#5b3df5"/><path d="M15 20c6-3 12-3 17 1v25c-5-3-11-4-17-1z" fill="#fff"/><path d="M49 20c-6-3-12-3-17 1v25c5-3 11-4 17-1z" fill="#c9bcff"/><circle cx="46" cy="15" r="5" fill="#ffcf5c"/></svg><span>Кітапхана</span></a>
+ <nav class="nav" id="nav"></nav>
+ <label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="gs" type="search" autocomplete="off"></label>
+ <div class="lang"><button data-l="ru">RU</button><button data-l="kz">ҚАЗ</button><button data-l="en">EN</button></div>
+ <a class="ava" id="ava" href="#/me"></a>
+</div></header>
+<div id="app"><main><div class="empty"><span class="dot"></span></div></main></div>
+<nav class="tabbar" id="tabbar"></nav>
 <div class="reader" id="rd"></div>
 <button class="fab" id="fab" hidden></button>
 <div class="dict" id="dict" hidden aria-live="polite"></div>
-<script src="js/config.js?v=8"></script>
+<script src="js/config.js?v=20"></script>
 <script src="js/vendor/supabase.js?v=2.119.0"></script>
-<script src="js/i18n.js?v=8"></script>
-<script src="js/cloud.js?v=8"></script>
-<script src="js/app.js?v=8"></script>
-<script src="js/reader.js?v=8"></script>
-<script src="js/dictionary.js?v=8"></script>
+<script src="js/i18n.js?v=20"></script>
+<script src="js/cloud.js?v=20"></script>
+<script src="js/app.js?v=20"></script>
+<script src="js/reader.js?v=20"></script>
+<script src="js/dictionary.js?v=20"></script>
 </body>
 </html>
