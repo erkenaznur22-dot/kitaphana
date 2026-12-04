@@ -21,7 +21,7 @@ document.addEventListener("pointerup",e=>{if(!inText(e.target)||e.target.closest
 document.addEventListener("selectionchange",()=>{const sel=getSelection();if(!sel||sel.isCollapsed||!inText(sel.anchorNode))return;
  if(Date.now()<quietUntil)return;clearTimeout(selT);selT=setTimeout(()=>{if(Date.now()<quietUntil)return;if(!sel.isCollapsed&&sel.rangeCount&&inText(sel.anchorNode))showFab(sel.getRangeAt(0).cloneRange())},450)});
 function showFab(r){const s=r.toString().trim();if(!s||s.length>200){hideFab();return}pend=r;
- const q=r.getBoundingClientRect(),f=$("fab");f.textContent="Аа→ "+t("tr");f.hidden=false;
+ const q=r.getBoundingClientRect(),f=$("fab");f.textContent="✦ "+t("tr");f.hidden=false;
  const w=f.offsetWidth;f.style.left=Math.max(12,Math.min(innerWidth-w-12,q.left+q.width/2-w/2))+"px";
  f.style.top=Math.min(innerHeight-110,q.bottom+10)+"px"}
 function hideFab(){$("fab").hidden=true}

@@ -98,3 +98,32 @@ en:{top:"A free online library in Russian, Kazakh and English",
   ["How do I suggest a book or report a mistake?","Leave a comment under a book. The administrator reads them."]]}};
 const TARGETS={ru:["на русский","русском"],kz:["на казахский","казахском"],en:["на английский","английском"]};
 const LANG_TAG={kz:"ҚАЗ",ru:"RU",en:"EN"};
+
+/* Тексты нового дизайна (витрина, страница книги, читалка) */
+Object.assign(T.ru,{catNav:"Каталог",shelfNav:"Моя полка",me:"Моя полка",
+ heroEy:"Бесплатная библиотека",h1:"Читайте классику на трёх языках",hp2:"Казахская, русская и английская литература бесплатно и без рекламы. Непонятное слово переведёт ИИ прямо в книге.",
+ heroRead:"Книга дня",br:"Весь каталог",ai:"ИИ-переводчик в каждой книге",
+ shelfKz:"Қазақ әдебиеті",shelfRu:"Русская классика",shelfEn:"In English",shelfPoetry:"Поэзия",shelfProse:"Проза и сказки",
+ booksT:"Каталог",resFor:"Поиск:",found:"Найдено книг: {n}",sort_pop:"Сначала популярные",sort_title:"По названию",sort_year:"По году",
+ wantRead:"Хочу прочитать",aiT:"ИИ-переводчик",aiBook:"Нажмите на любое слово в книге или выделите фразу, и ИИ переведёт и объяснит её на русском, казахском или английском.",
+ aboutT:"О книге",authorL:"Автор",yearL:"Год",langL:"Язык",genreL:"Жанр",pagesL:"Страниц",srcL:"Источник",similar:"Похожие книги",footNote:"книги в общественном достоянии",
+ rSet:"Настройки текста",rSize:"Размер текста",rTheme:"Фон",rFont:"Шрифт",th_light:"Белый",th_sepia:"Сепия",th_dark:"Ночь",ff_serif:"С засечками",ff_sans:"Без засечек",
+ tabs:["Читаю","Хочу прочитать","Любимые","Прочитано","Мои слова"]});
+Object.assign(T.kz,{catNav:"Каталог",shelfNav:"Менің сөрем",me:"Менің сөрем",
+ heroEy:"Тегін кітапхана",h1:"Классиканы үш тілде оқыңыз",hp2:"Қазақ, орыс және ағылшын әдебиеті тегін әрі жарнамасыз. Түсініксіз сөзді ЖИ кітаптың ішінде аударып береді.",
+ heroRead:"Күн кітабы",br:"Бүкіл каталог",ai:"Әр кітапта ЖИ-аудармашы",
+ shelfKz:"Қазақ әдебиеті",shelfRu:"Орыс классикасы",shelfEn:"Ағылшын тілінде",shelfPoetry:"Поэзия",shelfProse:"Проза мен ертегілер",
+ booksT:"Каталог",resFor:"Іздеу:",found:"Табылған кітап: {n}",sort_pop:"Алдымен танымалдары",sort_title:"Атауы бойынша",sort_year:"Жылы бойынша",
+ wantRead:"Оқығым келеді",aiT:"ЖИ-аудармашы",aiBook:"Кітаптағы кез келген сөзді басыңыз немесе тіркесті белгілеңіз, ЖИ оны орысша, қазақша немесе ағылшынша аударып, түсіндіреді.",
+ aboutT:"Кітап туралы",authorL:"Автор",yearL:"Жылы",langL:"Тілі",genreL:"Жанры",pagesL:"Беті",srcL:"Дереккөз",similar:"Ұқсас кітаптар",footNote:"қоғамдық игіліктегі кітаптар",
+ rSet:"Мәтін баптаулары",rSize:"Мәтін өлшемі",rTheme:"Фон",rFont:"Қаріп",th_light:"Ақ",th_sepia:"Сепия",th_dark:"Түн",ff_serif:"Серифті",ff_sans:"Серифсіз",
+ tabs:["Оқып жатырмын","Оқығым келеді","Таңдаулы","Оқылды","Менің сөздерім"]});
+Object.assign(T.en,{catNav:"Catalogue",shelfNav:"My shelf",me:"My shelf",
+ heroEy:"Free library",h1:"Read the classics in three languages",hp2:"Kazakh, Russian and English literature, free and ad‑free. Tap any unfamiliar word and AI translates it right inside the book.",
+ heroRead:"Book of the day",br:"Browse catalogue",ai:"AI translator in every book",
+ shelfKz:"Kazakh literature",shelfRu:"Russian classics",shelfEn:"In English",shelfPoetry:"Poetry",shelfProse:"Prose and tales",
+ booksT:"Catalogue",resFor:"Search:",found:"Books found: {n}",sort_pop:"Most popular",sort_title:"By title",sort_year:"By year",
+ wantRead:"Want to read",aiT:"AI translator",aiBook:"Tap any word in the book or select a phrase, and AI translates and explains it in Russian, Kazakh or English.",
+ aboutT:"About the book",authorL:"Author",yearL:"Year",langL:"Language",genreL:"Genre",pagesL:"Pages",srcL:"Source",similar:"Similar books",footNote:"public domain books",
+ rSet:"Text settings",rSize:"Text size",rTheme:"Background",rFont:"Font",th_light:"White",th_sepia:"Sepia",th_dark:"Night",ff_serif:"Serif",ff_sans:"Sans",
+ tabs:["Reading","Want to read","Favourites","Finished","My words"]});

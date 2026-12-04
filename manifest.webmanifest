@@ -3,7 +3,7 @@
  "short_name": "Кітапхана",
  "start_url": "./",
  "display": "standalone",
- "background_color": "#3b2412",
- "theme_color": "#3b2412",
+ "background_color": "#5b3df5",
+ "theme_color": "#ffffff",
  "icons": [{"src": "icon.svg", "sizes": "any", "type": "image/svg+xml"}]
 }
